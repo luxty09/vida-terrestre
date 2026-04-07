@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida Terrestre</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+<header class="fade-in">
+    <h1>🌍 Vida Terrestre</h1>
+    <p>Animais, plantas e clima do planeta Terra</p>
+    <button id="toggle-theme">☀️ Modo Claro</button>
+</header>
+
+<main id="cards">
+    <!-- ANIMAIS -->
+    <section class="card slide-up" onclick="mostrar('animais')">
+        <h2>🐾 Animais</h2>
+        <p>Clique para saber mais</p>
+    </section>
+
+    <!-- PLANTAS -->
+    <section class="card slide-up delay" onclick="mostrar('plantas')">
+        <h2>🌱 Plantas</h2>
+        <p>Clique para saber mais</p>
+    </section>
+
+    <!-- CLIMA -->
+    <section class="card slide-up delay2" onclick="mostrar('clima')">
+        <h2>🌦️ Clima</h2>
+        <p>Clique para saber mais</p>
+    </section>
+</main>
+
+<!-- CONTEÚDOS DETALHADOS -->
+<section id="conteudo" class="card detalhe" style="display:none;">
+    <h2 id="titulo"></h2>
+    <p id="texto"></p>
+    <button onclick="voltar()">⬅ Voltar</button>
+</section>
+
+<footer class="fade-in">
+    <p>🌍 vida terrestre • HTML e CSS</p>
+</footer>
+
+<script>
+    const textos = {
+        animais: {
+            titulo: "🐾 Animais Terrestres",
+            texto: "Os animais terrestres vivem em ambientes como florestas, savanas, desertos e montanhas. Eles desenvolveram adaptações importantes, como pelos para proteção térmica, garras para defesa e caça, e pulmões para respirar o ar. Esses animais fazem parte do equilíbrio da natureza."
+        },
+        plantas: {
+            titulo: "🌱 Plantas",
+            texto: "As plantas são essenciais para a vida na Terra. Elas produzem oxigênio por meio da fotossíntese, servem de alimento para outros seres vivos e ajudam a regular o clima. Além disso, evitam a erosão do solo e mantêm o equilíbrio ambiental."
+        },
+        clima: {
+            titulo: "🌦️ Clima",
+            texto: "O clima é o conjunto de condições atmosféricas de uma região. Ele influencia diretamente a vida terrestre, pois temperatura, chuvas e ventos determinam quais plantas e animais podem viver em cada lugar do planeta."
+        }
+    };
+
+    function mostrar(tipo) {
+        document.getElementById("cards").style.display = "none";
+        document.getElementById("conteudo").style.display = "block";
+        document.getElementById("titulo").innerText = textos[tipo].titulo;
+        document.getElementById("texto").innerText = textos[tipo].texto;
+    }
+
+    function voltar() {
+        document.getElementById("conteudo").style.display = "none";
+        document.getElementById("cards").style.display = "flex";
+    }
+
+    const btn = document.getElementById("toggle-theme");
+    const body = document.body;
+
+    btn.onclick = () => {
+        body.classList.toggle("dark");
+        btn.textContent = body.classList.contains("dark") ? "☀️ Modo Claro" : "🌙 Modo Escuro";
+    };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* 🌙 CORES */
+body {
+    --bg: #f2f2f2;
+    --card: #ffffff;
+    --text: #1e1e1e;
+    --accent: #00bfa6;
+}
+
+body.dark {
+    --bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    --card: rgba(255, 255, 255, 0.08);
+    --text: #ffffff;
+    --accent: #00ffd5;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    color: var(--accent);
+    font-size: 2.3em;
+}
+
+header p {
+    opacity: 0.8;
+    margin: 5px 0 15px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* CONTEÚDO */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 0 25px rgba(0, 255, 213, 0.25);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.card p {
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85em;
+    opacity: 0.6;
+}
+
+/* ✨ ANIMAÇÕES */
+.fade-in {
+    animation: fade 1.2s ease forwards;
+}
+
+.slide-up {
+    animation: slide 1.2s ease forwards;
+}
+
+.delay {
+    animation-delay: 0.3s;
+}
+
+.delay2 {
+    animation-delay: 0.6s;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 TELAS MAIORES */
+@media (min-width: 768px) {
+    header h1 {
+        font-size: 2.8em;
+    }
+}
+#cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detalhe {
+    max-width: 600px;
+    margin: 20px auto;
+    animation: fade 0.5s ease;
+}
+
+.card {
+    cursor: pointer;
+}
+
+.card button {
+    margin-top: 15px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
